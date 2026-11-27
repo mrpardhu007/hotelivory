@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ivory Velvet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --green:#063c32; --deep:#022c25; --mint:#91e7c9;
+    --pink:#f2b2ce; --lightpink:#f8e5ed;
+    --ivory:#f5f0e7; --white:#fffaf2;
+    --text:#183c32; --muted:#77776d;
+    --radius-lg:24px; --radius-md:16px; --radius-sm:12px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--ivory); color:var(--text); font-family:'DM Sans',sans-serif; }
+button,input,select { font:inherit; }
+button { cursor:pointer; border:none; }
+.screen { display:none; min-height:100vh; }
+.screen.active { display:block; }
+h1,h2,h3 { font-family:'Playfair Display',serif; font-weight:400; }
+.brand { font-family:'Playfair Display',serif; letter-spacing:3px; font-size:25px; color:var(--mint); }
+.tagline { color:var(--pink); font-size:11px; letter-spacing:2px; margin-top:8px; }
+.topbar {
+    background:var(--green); padding:18px 5%; display:flex;
+    align-items:center; justify-content:space-between; flex-wrap:wrap; gap:15px;
+    box-shadow:0 5px 20px rgba(2,44,37,.12);
+}
+.nav { display:flex; flex-wrap:wrap; gap:8px; }
+.nav button {
+    background:transparent; color:white; padding:10px;
+    border-radius:999px; transition:.2s;
+}
+.nav button:hover { color:var(--mint); background:rgba(145,231,201,.12); }
+.content { width:90%; max-width:1150px; margin:40px auto; }
+.card {
+    width:92%; max-width:440px; margin:55px auto; padding:38px;
+    background:var(--green); color:white; border-radius:24px;
+    border:1px solid rgba(145,231,201,.18);
+    box-shadow:0 22px 60px rgba(2,44,37,.16);
+}
+.center { text-align:center; }
+.card h2 { color:var(--mint); font-size:31px; margin:28px 0 20px; }
+label { display:block; font-size:13px; margin-top:12px; color:var(--pink); }
+input,select {
+    width:100%; padding:13px; margin-top:7px;
+    border:1px solid #dfd5ca; background:#fffaf3; color:var(--green);
+    border-radius:var(--radius-sm); min-height:50px;
+}
+input:focus,select:focus {
+    outline:none; border-color:#65c9a8;
+    box-shadow:0 0 0 4px rgba(140,229,197,.24);
+}
+select {
+    appearance:none; -webkit-appearance:none; padding-right:44px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23063c32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 15px center;
+}
+option { background:#fffaf3; color:#063c32; }
+.btn {
+    position:relative; overflow:hidden; display:inline-block;
+    background:linear-gradient(135deg,#ffd0e2 0%,#f2b2ce 48%,#e99cbd 100%);
+    color:var(--green); padding:13px 20px; margin-top:15px;
+    font-weight:600; letter-spacing:1px; text-align:center;
+    border-radius:13px; border:1px solid rgba(255,255,255,.48);
+    box-shadow:0 7px 18px rgba(132,61,91,.18),inset 0 1px 0 rgba(255,255,255,.75);
+    transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn::before {
+    content:""; position:absolute; top:0; left:-120%; width:70%; height:100%;
+    background:linear-gradient(110deg,transparent,rgba(255,255,255,.48),transparent);
+    transform:skewX(-22deg); transition:left .55s;
+}
+.btn:hover {
+    background:linear-gradient(135deg,#a9f1d8,#79d9b8);
+    transform:translateY(-2px);
+    box-shadow:0 11px 24px rgba(6,60,50,.2),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.btn:hover::before { left:150%; }
+.btn:active { transform:translateY(0); }
+.btn.full { width:100%; }
+.btn.green {
+    background:linear-gradient(135deg,#176c5b,#063c32); color:#fffaf2;
+    box-shadow:0 7px 18px rgba(2,44,37,.22),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.btn.outline { background:transparent; border:1px solid var(--green); color:var(--green); }
+.btn.danger { background:#9b4c5c; color:white; }
+.link { color:var(--mint); text-decoration:underline; cursor:pointer; }
+.small { font-size:13px; color:#e2e8e2; line-height:1.8; margin-top:18px; }
+.notice {
+    background:#e8f5ed; color:var(--green); padding:15px; margin-top:18px;
+    font-size:13px; line-height:1.7; border:1px solid #c9e8d9; border-radius:16px;
+}
+.hero {
+    min-height:480px; display:flex; align-items:center; padding:60px 8%;
+    color:white; position:relative; isolation:isolate; overflow:hidden;
+    border-radius:0 0 28px 28px;
+    background:linear-gradient(90deg,rgba(0,35,28,.78),rgba(0,35,28,.12)),
+    url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero::after {
+    content:""; position:absolute; z-index:0; left:0; right:0; bottom:0; height:155px;
+    background:linear-gradient(to bottom,rgba(6,60,50,0),rgba(6,60,50,.55) 48%,var(--green) 100%);
+    pointer-events:none;
+}
+.hero>div { position:relative; z-index:1; }
+.hero h1 { font-size:clamp(40px,7vw,76px); color:var(--pink); max-width:650px; }
+.hero p { margin-top:18px; color:white; line-height:1.8; }
+.green-section { background:var(--green); color:white; padding:65px 5%; margin-top:-1px; }
+.green-section h2 { color:var(--mint); font-size:36px; margin-bottom:20px; }
+.green-section p { line-height:1.9; color:#f1eee6; }
+.pink-section { background:var(--lightpink); padding:60px 5%; }
+.pink-section h2 { color:var(--green); font-size:36px; margin-bottom:25px; }
+.section-title { font-size:35px; margin:35px 0 22px; color:var(--green); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; }
+.room {
+    background:var(--white); padding-bottom:22px; overflow:hidden;
+    border-radius:20px; border:1px solid rgba(6,60,50,.07);
+    box-shadow:0 12px 30px rgba(45,34,25,.09); transition:.22s;
+}
+.room:hover { transform:translateY(-5px); box-shadow:0 18px 36px rgba(45,34,25,.14); }
+.room img { width:100%; height:180px; object-fit:cover; border-radius:20px 20px 0 0; }
+.room-info { padding:22px; }
+.room h3 { font-size:24px; color:var(--green); }
+.room p { font-size:14px; color:var(--muted); line-height:1.7; margin-top:10px; }
+.price { font-family:'Playfair Display',serif; color:var(--green); font-size:22px; margin-top:15px; }
+.panel {
+    background:var(--white); padding:25px; border:1px solid #eee3d8;
+    border-radius:16px;
+}
+.panel p { color:var(--muted); line-height:1.8; margin-top:8px; }
+.form-card {
+    width:92%; max-width:650px; background:var(--white); padding:35px;
+    margin:35px auto; border:1px solid #eadfd3; border-radius:24px;
+    box-shadow:0 18px 45px rgba(43,38,28,.07);
+}
+.form-card h2 { color:var(--green); margin-bottom:20px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+.stat { background:var(--green); color:white; padding:25px; border-radius:16px; }
+.stat strong {
+    display:block; font-family:'Playfair Display',serif; font-size:30px;
+    color:var(--mint); margin-top:10px;
+}
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:var(--white); margin-top:20px; font-size:13px; border-radius:16px; overflow:hidden; }
+th,td { padding:13px; text-align:left; border-bottom:1px solid #e8e0d5; }
+th { background:var(--green); color:var(--mint); }
+.success-card {
+    max-width:700px; width:92%; margin:60px auto; padding:45px;
+    background:var(--green); color:white; text-align:center; border-radius:24px;
+    box-shadow:0 22px 55px rgba(2,44,37,.18);
+}
+.success-card h1 { color:var(--mint); font-size:38px; margin-bottom:15px; }
+.success-card p { line-height:1.9; color:white; }
+.booking-details {
+    background:#0b5144; padding:20px; margin:25px 0; text-align:left;
+    line-height:2; border-radius:16px; border:1px solid rgba(145,231,201,.2);
+}
+.booking-preview {
+    background:linear-gradient(145deg,#fffaf3,#f8e5ed); color:var(--green);
+    border:1px solid #ead5df; border-radius:18px; padding:22px; margin-top:20px;
+    box-shadow:0 10px 26px rgba(72,45,56,.07);
+}
+.booking-preview h3 { font-size:23px; margin-bottom:13px; }
+.preview-line {
+    display:flex; justify-content:space-between; gap:18px;
+    padding:9px 0; border-bottom:1px solid rgba(6,60,50,.1); font-size:14px;
+}
+.preview-line strong { text-align:right; }
+.preview-total {
+    display:flex; justify-content:space-between; gap:18px; padding-top:15px;
+    margin-top:5px; font-size:19px; font-weight:700; color:var(--green);
+}
+.facility-card {
+    position:relative; min-height:185px; padding:25px; overflow:hidden;
+    border-radius:20px; background:linear-gradient(145deg,#fffaf3,#f8e5ed);
+    border:1px solid rgba(242,178,206,.55); box-shadow:0 12px 28px rgba(0,0,0,.1);
+    transition:transform .22s,box-shadow .22s;
+}
+.facility-card:nth-child(even) { background:linear-gradient(145deg,#e6f5ed,#fffaf3); }
+.facility-card:hover { transform:translateY(-5px); box-shadow:0 18px 34px rgba(0,0,0,.16); }
+.facility-icon {
+    width:48px; height:48px; display:grid; place-items:center; border-radius:16px;
+    background:var(--green); color:var(--mint); font-size:23px; margin-bottom:17px;
+    box-shadow:0 6px 14px rgba(6,60,50,.18);
+}
+.facility-card h3 { color:var(--green); font-size:21px; }
+.facility-card p { color:#6d7069; line-height:1.7; margin-top:8px; }
+footer {
+    background:var(--deep); color:var(--mint); padding:35px; text-align:center;
+    letter-spacing:2px; font-size:12px; border-radius:24px 24px 0 0;
+}
+@media(max-width:650px) {
+    .topbar { justify-content:center; }
+    .form-row { grid-template-columns:1fr; gap:0; }
+    .hero { min-height:400px; border-radius:0 0 20px 20px; }
+    .card { padding:25px; margin:25px auto; }
+    .success-card { padding:25px; }
+    .preview-line,.preview-total { font-size:13px; }
+    .facility-card { min-height:auto; }
+}
+
+/* THE IVORY VELVET — liquid-retina glass finish */
+:root { --green:#073f36; --deep:#032a26; --mint:#b9ffe5; --pink:#ffd0e3; --lightpink:#f8e8ef; --ivory:#f4f0e8; --white:rgba(255,251,245,.88); --text:#143c35; }
+body { background:radial-gradient(ellipse at 12% 8%,rgba(255,208,227,.42),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(185,255,229,.32),transparent 30%),linear-gradient(135deg,#f5f0e8,#eee8df 55%,#f8edf1); }
+.topbar { background:rgba(3,42,38,.94); backdrop-filter:blur(22px) saturate(160%); -webkit-backdrop-filter:blur(22px) saturate(160%); border-bottom:1px solid rgba(255,255,255,.16); }
+.brand { text-shadow:0 2px 22px rgba(185,255,229,.2); }
+.hero { border-radius:0; min-height:520px; background:linear-gradient(100deg,rgba(2,35,30,.78),rgba(2,35,30,.24)),url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85') center/cover; }
+.hero::after { display:none; }
+.green-section { margin-top:0; background:linear-gradient(135deg,#063d34,#075447 58%,#0b493f); position:relative; overflow:hidden; }
+.green-section::before { content:""; position:absolute; width:380px;height:380px;border-radius:50%;right:-150px;top:-210px;background:radial-gradient(circle,rgba(185,255,229,.15),transparent 68%);pointer-events:none; }
+.pink-section { background:linear-gradient(135deg,rgba(255,239,246,.92),rgba(248,229,237,.82)); }
+.card,.form-card,.success-card,.panel,.room,.facility-card,.booking-preview,.stat,.info-card,.feature-panel { border:1px solid rgba(255,255,255,.48); box-shadow:0 18px 48px rgba(22,48,42,.12),inset 0 1px 0 rgba(255,255,255,.7); }
+.card { background:linear-gradient(145deg,rgba(5,65,55,.96),rgba(2,43,37,.96)); backdrop-filter:blur(22px); }
+.form-card,.panel,.room,.facility-card,.booking-preview,.info-card,.feature-panel { backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); }
+.room { background:rgba(255,251,245,.82); }
+.room img { display:block; }
+.btn { box-shadow:0 8px 24px rgba(110,55,78,.18),inset 0 1px 0 rgba(255,255,255,.82); }
+.btn.outline { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); color:inherit; }
+.nav button { border:1px solid transparent; }
+.nav button:hover { border-color:rgba(185,255,229,.25); }
+footer { background:linear-gradient(120deg,#032a26,#06483d); border-radius:0; }
+.entry-links { display:grid; gap:9px; margin-top:18px; text-align:center; }
+.text-action { background:rgba(255,255,255,.1); color:#d6ffef; padding:12px 14px; border:1px solid rgba(185,255,229,.25); border-radius:13px; }
+.text-action:hover { background:rgba(185,255,229,.18); }
+.admin-action { color:#ffd7e7; }
+.eyebrow { color:#9b5f79; letter-spacing:3px; font-size:11px; font-weight:700; margin-bottom:10px; }
+.page-intro { color:var(--muted); margin:-8px 0 25px; line-height:1.8; }
+.gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.gallery-grid img { width:100%; height:245px; object-fit:cover; border-radius:18px; box-shadow:0 12px 30px rgba(20,45,39,.14); }
+.feature-panel { padding:32px; border-radius:22px; background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,232,241,.75)); }
+.feature-panel h3 { color:var(--green); font-size:27px; }
+.feature-panel p { color:#66716b; line-height:1.85; margin-top:12px; max-width:760px; }
+.info-card { padding:28px; border-radius:20px; background:rgba(255,251,245,.78); }
+.info-card span { display:block; color:#a55f7d; font-size:26px; margin-bottom:18px; }
+.info-card h3 { color:var(--green); font-size:23px; }
+.info-card p { color:#69736d; line-height:1.8; margin-top:10px; }
+.admin-actions { margin-top:15px; }
+.admin-tile { min-height:155px; text-align:left; padding:24px; border-radius:20px; background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(232,247,240,.82)); border:1px solid rgba(6,60,50,.12); box-shadow:0 12px 28px rgba(4,48,40,.09); color:var(--green); transition:.2s; }
+.admin-tile:hover { transform:translateY(-4px); box-shadow:0 18px 34px rgba(4,48,40,.15); }
+.admin-tile span { display:block; font-size:25px; color:#a65d7c; margin-bottom:12px; }
+.admin-tile strong,.admin-tile small { display:block; }
+.admin-tile small { color:#68756e; margin-top:8px; line-height:1.5; }
+.public-page .topbar .btn { color:white; }
+@media(max-width:700px) { .gallery-grid { grid-template-columns:repeat(2,1fr); } .gallery-grid img { height:170px; } .topbar { justify-content:center; } }
+@media(max-width:420px) { .gallery-grid { grid-template-columns:1fr; } }
+
+
+/* === GLOBAL ENHANCEMENT LAYER === */
+:root{--ui-bg:var(--ivory);--ui-fg:var(--text)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{transition:background .25s,color .25s}
+.topbar{position:sticky;top:0;z-index:900}
+.brand{cursor:pointer}
+.brand:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #d78aaa;outline-offset:3px}
+.skip-link{position:fixed;top:-60px;left:12px;z-index:3000;background:#fff;color:#063c32;padding:12px 18px;border-radius:10px}
+.skip-link:focus{top:12px}
+#scrollProgress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#f2b2ce,#91e7c9);z-index:3001}
+#globalTools{position:fixed;right:18px;bottom:92px;z-index:1200;display:grid;gap:9px}
+.utility-btn,.floating-contact{border-radius:50%;width:48px;height:48px;background:#063c32;color:white;box-shadow:0 6px 20px #0002;font-size:18px}
+.floating-contact{position:fixed;right:18px;bottom:20px;z-index:1200;width:auto;height:auto;border-radius:999px;padding:14px 18px;background:#dca3bd;color:#183c32;font-weight:700}
+#cookieBanner{position:fixed;left:18px;right:18px;bottom:18px;z-index:2200;max-width:620px;background:#fffaf2;color:#183c32;padding:20px;border-radius:18px;box-shadow:0 15px 50px #0003;display:none}
+#cookieBanner p{line-height:1.6;margin:8px 0}
+.cookie-actions{display:flex;gap:10px;flex-wrap:wrap}
+#toastRegion{position:fixed;top:22px;right:20px;z-index:4000;display:grid;gap:10px;max-width:min(360px,calc(100vw - 40px))}
+.toast{background:#073f36;color:white;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px #0003;animation:toastIn .25s ease}
+.toast.error{background:#8b3547}.toast.success{background:#176c5b}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#searchPanel,#confirmModal{position:fixed;inset:0;background:#001d19b8;z-index:2500;display:none;place-items:center;padding:20px}
+.dialog{background:#fffaf2;color:#183c32;padding:26px;border-radius:20px;width:min(560px,100%);box-shadow:0 20px 60px #0004}
+.dialog input{color:#183c32}
+#searchResults{display:grid;gap:8px;margin-top:15px}
+#searchResults button{text-align:left;padding:12px;border-radius:10px;background:#f5e8ed;color:#183c32}
+#searchResults button:hover{background:#dff4eb}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:76px}
+.password-toggle{position:absolute;right:8px;top:14px;background:#e9dce1;color:#183c32;padding:8px 10px;border-radius:8px;font-size:12px}
+.mobile-menu-toggle{display:none;background:transparent;color:white;font-size:25px;padding:6px}
+.nav{align-items:center}
+body.dark-mode{--ivory:#101d1a;--white:#1b2b26;--text:#e8f3ed;--muted:#b4c2ba;--lightpink:#202c29;background:radial-gradient(ellipse at 12% 8%,#3b2934,transparent 34%),linear-gradient(135deg,#101d1a,#172722);color:#e8f3ed}
+body.dark-mode .room,body.dark-mode .form-card,body.dark-mode .panel,body.dark-mode .info-card,body.dark-mode .feature-panel{background:#1b2b26;color:#e8f3ed;border-color:#40574d}
+body.dark-mode .room h3,body.dark-mode .room p,body.dark-mode .section-title,body.dark-mode .pink-section h2,body.dark-mode .info-card h3,body.dark-mode .feature-panel h3{color:#e8f3ed}
+body.dark-mode .pink-section{background:#202c29}
+body.dark-mode input,body.dark-mode select{background:#263a33;color:#fff;border-color:#52675d}
+body.dark-mode .price,body.dark-mode .panel p,body.dark-mode .info-card p,body.dark-mode .feature-panel p{color:#d2dfd7}
+body.dark-mode .booking-preview{background:#263a33;color:#fff}
+body.dark-mode .booking-preview h3,body.dark-mode .preview-total{color:#b9ffe5}
+body.dark-mode footer{background:#071713}
+#faqSection{padding:55px 5%;background:var(--lightpink)}
+#faqSection details{background:#fffaf2;color:#183c32;padding:16px 20px;border-radius:12px;margin:10px 0}
+#faqSection summary{cursor:pointer;font-weight:600}
+#faqSection details p{margin-top:10px;line-height:1.7}
+#lastUpdated{margin:18px auto;text-align:center;font-size:12px;color:var(--muted)}
+#lastUpdated details{display:inline-block}
+#lastUpdated summary{cursor:pointer}
+#notFoundScreen .card{max-width:620px}
+.screen.active{animation:screenIn .28s ease}
+@keyframes screenIn{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn:disabled{opacity:.6;cursor:wait}
+@media(max-width:760px){
+ .mobile-menu-toggle{display:block}
+ .topbar{justify-content:space-between;padding:13px 5%}
+ .nav{display:none;flex-basis:100%;width:100%;flex-direction:column;align-items:stretch}
+ .nav.open{display:flex}
+ .nav button{text-align:left;background:#ffffff12}
+ .form-card{padding:24px}
+ #globalTools{right:12px;bottom:85px}
+ .floating-contact{right:12px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{
+ body{background:#fff!important;color:#000!important}
+ .topbar,#globalTools,.floating-contact,#cookieBanner,#scrollProgress,.btn,.nav,#toastRegion{display:none!important}
+ .screen{display:none!important}.screen.active{display:block!important}
+ .form-card,.panel,.room,.success-card{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid}
+ a{color:#000;text-decoration:none}
+}
+
+
+/* Motion direction: high-energy transitions, while preserving the hotel's existing content and palette. */
+:root{--vv-ease:cubic-bezier(.16,1,.3,1)}
+.screen.active{animation:vvScreenIn .78s var(--vv-ease) both;transform-origin:50% 15%}
+@keyframes vvScreenIn{0%{opacity:0;transform:translateY(30px) scale(.985);filter:blur(8px);clip-path:inset(0 0 12% 0)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
+.hero h1,.hero h2,.section-title{animation:vvTitleIn 1.05s var(--vv-ease) both}
+@keyframes vvTitleIn{0%{opacity:0;transform:translateY(42px);letter-spacing:-.045em}100%{opacity:1;transform:none}}
+.room,.info-card,.feature-panel,.gallery-grid img{transition:transform .7s var(--vv-ease),box-shadow .7s var(--vv-ease),filter .7s var(--vv-ease)}
+.room:hover,.info-card:hover{transform:translateY(-8px) rotateX(1.5deg);box-shadow:0 24px 50px rgba(2,44,37,.16)}
+.gallery-grid img:hover{transform:scale(1.035) rotate(-.5deg);filter:saturate(1.15)}
+.btn{transition:transform .45s var(--vv-ease),box-shadow .45s var(--vv-ease),background .3s}
+.btn:hover{transform:translateY(-3px) scale(1.015)}
+.vv-native-date-values{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vv-calendar-shell{--cal-glow:rgba(145,231,201,.28);position:relative;margin:22px 0 28px;padding:clamp(18px,3vw,30px);border-radius:24px;background:linear-gradient(135deg,#063c32 0%,#022c25 65%,#164e42 100%);color:#fffaf2;overflow:hidden;isolation:isolate;box-shadow:0 22px 60px rgba(2,44,37,.2);border:1px solid rgba(145,231,201,.3);animation:vvCalendarArrival .9s var(--vv-ease) both}
+.vv-calendar-shell:before,.vv-calendar-shell:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+.vv-calendar-shell:before{width:340px;height:340px;right:-150px;top:-190px;background:radial-gradient(circle,rgba(242,178,206,.3),transparent 68%);animation:vvOrb 9s ease-in-out infinite alternate}
+.vv-calendar-shell:after{width:280px;height:280px;left:-160px;bottom:-180px;background:radial-gradient(circle,rgba(145,231,201,.25),transparent 70%);animation:vvOrb 11s ease-in-out infinite alternate-reverse}
+@keyframes vvCalendarArrival{0%{opacity:0;transform:translateY(34px) scale(.97);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes vvOrb{to{transform:translate(45px,-28px) scale(1.25)}}
+.vv-calendar-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.vv-calendar-kicker{font-size:9px;letter-spacing:.18em;color:var(--mint);font-weight:700}
+.vv-calendar-top h3{font:400 clamp(26px,4vw,38px)/1.05 'Playfair Display',serif;margin:9px 0 0;color:#fffaf2}
+.vv-calendar-top h3 em{color:var(--pink);font-weight:400}
+.vv-calendar-step{font:9px 'DM Sans',sans-serif;letter-spacing:.12em;color:#d2e7df;padding:10px 12px;border:1px solid #ffffff35;border-radius:999px;white-space:nowrap}
+.vv-calendar-step span{color:var(--pink);margin:0 4px}
+.vv-calendar-controls{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:12px;margin:27px 0 18px}
+.vv-month-btn{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff0b;color:white;font-size:20px;transition:transform .35s var(--vv-ease),background .3s,border-color .3s}
+.vv-month-btn:hover{transform:rotate(-12deg) scale(1.12);background:var(--pink);color:var(--green);border-color:var(--pink)}
+.vv-month-label{text-align:center;font:500 20px 'Playfair Display',serif;letter-spacing:.01em}
+.vv-weekdays,.vv-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.vv-weekdays{margin-bottom:8px}
+.vv-weekdays span{text-align:center;font:9px 'DM Sans',sans-serif;letter-spacing:.1em;color:#9fc7b8;padding:8px 0}
+.vv-days{perspective:900px}
+.vv-day{position:relative;min-width:0;aspect-ratio:1/1;border:1px solid transparent;border-radius:13px;background:transparent;color:#f6f2e9;font:500 13px 'DM Sans',sans-serif;display:grid;place-items:center;isolation:isolate;transition:transform .35s var(--vv-ease),background .3s,color .3s,border-color .3s;animation:vvDayPop .45s var(--vv-ease) both;animation-delay:calc(var(--day-index)*12ms)}
+@keyframes vvDayPop{from{opacity:0;transform:translateY(12px) rotateX(-25deg) scale(.85)}to{opacity:1;transform:none}}
+.vv-day:not(:disabled):hover{transform:translateY(-4px) scale(1.08);border-color:var(--mint);background:#ffffff16;z-index:2}
+.vv-day.is-today{border-color:#f2b2ce;color:var(--pink)}
+.vv-day.is-selected{background:var(--pink);color:#063c32;border-color:var(--pink);font-weight:700;box-shadow:0 0 0 4px rgba(242,178,206,.13),0 7px 22px rgba(242,178,206,.24);transform:scale(1.04)}
+.vv-day.is-in-range{background:rgba(145,231,201,.17);border-radius:7px;color:#fff}
+.vv-day.is-disabled{opacity:.22;cursor:not-allowed}
+.vv-day.is-empty{pointer-events:none}
+.vv-calendar-bottom{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;border-top:1px solid #ffffff2b;margin-top:20px;padding-top:17px}
+.vv-date-summary span{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:.13em;color:#9fc7b8;margin-bottom:5px}
+.vv-date-summary strong{font:500 12px 'DM Sans',sans-serif;color:#fffaf2}
+.vv-clear{background:none;color:var(--pink);font:10px 'DM Sans',sans-serif;border-bottom:1px solid #f2b2ce80;padding:5px 0;white-space:nowrap}
+.vv-calendar-hint{margin:15px 0 0;color:#b7d4ca;font-size:11px;line-height:1.5}
+.vv-calendar-shell.is-checkout .vv-calendar-step{animation:vvStepPulse .55s var(--vv-ease)}
+@keyframes vvStepPulse{50%{transform:scale(1.08);background:#ffffff18}}
+.vv-calendar-shell.is-changing .vv-days{animation:vvMonthFlip .38s var(--vv-ease)}
+@keyframes vvMonthFlip{0%{opacity:.2;transform:rotateY(-13deg) translateX(18px)}100%{opacity:1;transform:none}}
+.vv-calendar-shell.is-complete{box-shadow:0 0 0 1px #f2b2ce,0 22px 70px rgba(242,178,206,.2)}
+@media(max-width:600px){.vv-calendar-bottom{grid-template-columns:1fr 1fr}.vv-clear{grid-column:1/-1;justify-self:start}.vv-day{border-radius:9px;font-size:12px}.vv-calendar-step{font-size:8px;padding:8px}.vv-calendar-controls{margin:20px 0 12px}}
+@media(prefers-reduced-motion:reduce){.vv-calendar-shell:before,.vv-calendar-shell:after{animation:none}.vv-day{animation:none}.screen.active,.hero h1,.hero h2,.section-title{animation:none}}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div id="scrollProgress" aria-hidden="true"></div>
+<div id="toastRegion" role="status" aria-live="polite"></div>
+<button class="floating-contact" type="button" onclick="showScreen('contactScreen')">✉ Contact</button>
+<div id="cookieBanner" role="dialog" aria-label="Cookie preferences">
+ <strong>Your privacy matters</strong>
+ <p>This demo stores account, booking and preference data in this browser. Optional analytics tracking is limited to campaign parameters saved locally.</p>
+ <div class="cookie-actions"><button class="btn" id="acceptCookies">Accept</button><button class="btn outline" id="essentialCookies">Essential only</button></div>
+</div>
+<div id="searchPanel" role="dialog" aria-modal="true" aria-label="Search website">
+ <div class="dialog"><div style="display:flex;justify-content:space-between;gap:15px;align-items:center"><h2>Search The Ivory Velvet</h2><button class="btn outline" id="closeSearch" type="button">Close</button></div>
+ <input id="siteSearchInput" type="search" placeholder="Search rooms, dining, offers, contact…" autocomplete="off">
+ <div id="searchResults"></div></div>
+</div>
+<div id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+ <div class="dialog"><h2 id="confirmTitle">Please confirm</h2><p id="confirmText" style="margin:14px 0"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn outline" id="confirmCancel" type="button">Cancel</button><button class="btn danger" id="confirmProceed" type="button">Continue</button></div></div>
+</div>
+
+
+<section id="loginScreen" class="screen active">
+    <div class="card">
+        <div class="center">
+            <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+            <div class="tagline">A TIMELESS STAY, AN UNFORGETTABLE EXPERIENCE</div>
+        </div>
+        <h2 class="center">Welcome Back</h2>
+        <form id="loginForm">
+            <label>Email Address</label>
+            <input id="loginEmail" type="email" required placeholder="Enter your email">
+            <label>Password</label>
+            <input id="loginPassword" type="password" required placeholder="Enter your password">
+            <p class="small" style="text-align:right;margin-top:8px">
+                <span class="link" onclick="showScreen('forgotScreen')">Forgot Password?</span>
+            </p>
+            <button class="btn full">LOGIN</button>
+        </form>
+        <p class="small center">
+            Don't have an account?
+            <span class="link" onclick="showScreen('registerScreen')">Create Account</span>
+        </p>
+        <div class="entry-links">
+            <button type="button" class="text-action" onclick="enterGuestMode()">Continue as Guest — Explore First</button>
+            <button type="button" class="text-action admin-action" onclick="showScreen('adminLoginScreen')">Hotel Admin Login</button>
+        </div>
+    </div>
+</section>
+
+<section id="adminLoginScreen" class="screen">
+    <div class="card admin-login-card">
+        <div class="center">
+            <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+            <div class="tagline">PRIVATE HOTEL MANAGEMENT</div>
+        </div>
+        <h2 class="center">Administrator Access</h2>
+        <form id="adminLoginForm">
+            <label>Admin Email / ID</label>
+            <input id="adminLoginEmail" type="text" required placeholder="Enter admin ID">
+            <label>Admin Password</label>
+            <input id="adminLoginPassword" type="password" required placeholder="Enter admin password">
+            <button class="btn full">OPEN ADMIN DASHBOARD</button>
+        </form>
+        <p class="small center"><span class="link" onclick="showScreen('loginScreen')">Back to customer login</span></p>
+    </div>
+</section>
+
+<section id="registerScreen" class="screen">
+    <div class="card">
+        <div class="center">
+            <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+            <div class="tagline">CREATE YOUR ACCOUNT</div>
+        </div>
+        <h2 class="center">Register</h2>
+        <form id="registerForm">
+            <label>Full Name</label>
+            <input id="regName" required>
+            <label>Email Address</label>
+            <input id="regEmail" type="email" required>
+            <label>Phone Number</label>
+            <input id="regPhone" type="tel" required>
+            <label>Password</label>
+            <input id="regPassword" type="password" minlength="6" required>
+            <button class="btn full">CREATE ACCOUNT</button>
+        </form>
+        <p class="small center">
+            Already registered?
+            <span class="link" onclick="showScreen('loginScreen')">Login</span>
+        </p>
+    </div>
+</section>
+
+<section id="forgotScreen" class="screen">
+    <div class="card">
+        <div class="center">
+            <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+            <div class="tagline">CUSTOMER ACCOUNT RECOVERY</div>
+        </div>
+        <h2 class="center">Forgot Password?</h2>
+        <form id="otpRequestForm">
+            <label>Registered Customer Email</label>
+            <input id="forgotEmail" type="email" required placeholder="Enter your registered email">
+            <button class="btn full">SEND OTP</button>
+        </form>
+        <form id="otpVerifyForm" style="display:none">
+            <label>Enter OTP</label>
+            <input id="otpInput" required maxlength="6" placeholder="Enter 6-digit OTP">
+            <label>New Password</label>
+            <input id="newPassword" type="password" minlength="6" required>
+            <label>Confirm New Password</label>
+            <input id="confirmPassword" type="password" minlength="6" required>
+            <button class="btn full">VERIFY OTP & RESET PASSWORD</button>
+        </form>
+        <div id="otpDemoMessage" class="notice" style="display:none"></div>
+        <p class="small center">
+            <span class="link" onclick="showScreen('loginScreen')">Back to Login</span>
+        </p>
+    </div>
+</section>
+
+<section id="customerScreen" class="screen">
+    <header class="topbar">
+        <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+        <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav">
+            <button onclick="showScreen('customerScreen')">Home</button>
+            <button onclick="showScreen('roomsScreen')">Rooms</button>
+            <button onclick="showScreen('galleryScreen')">Gallery</button>
+            <button onclick="showScreen('diningScreen')">Dining</button>
+            <button onclick="showScreen('experiencesScreen')">Experiences</button>
+            <button onclick="showScreen('offersScreen')">Offers</button>
+            <button onclick="showScreen('contactScreen')">Contact</button>
+            <button id="myBookingsNav" onclick="requireCustomer('myBookingsScreen',loadMyBookings)">My Bookings</button>
+            <button onclick="requireCustomer('accountScreen',loadAccount)">Account</button>
+            <button onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <main id="mainContent"><div class="hero">
+        <div>
+            <h1>A Timeless Stay, An Unforgettable Experience.</h1>
+            <p>Discover comfort, elegance and exceptional hospitality.</p>
+            <button class="btn" onclick="showScreen('roomsScreen')">EXPLORE OUR ROOMS</button>
+        </div>
+    </div>
+
+    <section class="green-section">
+        <div class="content">
+            <h2>Welcome to The Ivory Velvet</h2>
+            <p>
+                Experience a peaceful and elegant stay in Varanasi.
+                Discover beautiful rooms, thoughtful hospitality and
+                memorable experiences designed around your comfort.
+            </p>
+            <br>
+            <p>Welcome, <strong id="customerName"></strong>.</p>
+        </div>
+    </section>
+
+    <section class="pink-section">
+        <div class="content">
+            <h2>Our Accommodations</h2>
+            <div id="homeRoomList" class="grid"></div>
+        </div>
+    </section>
+
+    <section class="green-section">
+        <div class="content">
+            <h2>Our Facilities</h2>
+            <div class="grid">
+                <div class="facility-card">
+                    <div class="facility-icon">♨</div>
+                    <h3>Swimming Pool</h3>
+                    <p>Unwind beside the water and enjoy a refreshing break.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">✦</div>
+                    <h3>Fine Dining</h3>
+                    <p>Savour thoughtfully prepared meals in an elegant setting.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">⌁</div>
+                    <h3>Complimentary Wi-Fi</h3>
+                    <p>Stay connected throughout every moment of your visit.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">◇</div>
+                    <h3>Fitness Centre</h3>
+                    <p>Keep your routine going in our well-equipped fitness space.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">❋</div>
+                    <h3>Spa & Wellness</h3>
+                    <p>Make time to relax, recharge and restore your balance.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">◷</div>
+                    <h3>24/7 Reception</h3>
+                    <p>Our hospitality team is available whenever you need us.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faqSection"><div class="content"><h2 class="section-title">Frequently Asked Questions</h2>
+      <details><summary>How can I reserve a room?</summary><p>Explore the rooms, choose a room and complete the reservation form. This HTML demo records reservations in this browser only.</p></details>
+      <details><summary>When is my booking confirmed?</summary><p>The demo displays a confirmation after the form is submitted. Contact the hotel to verify a real reservation.</p></details>
+      <details><summary>Can I pay online?</summary><p>The current online payment option is simulated and does not collect or process money.</p></details>
+      <details><summary>How do I contact the hotel?</summary><p>Use the Contact page. Official phone, email and address details still need to be supplied by the hotel owner.</p></details>
+      <div id="lastUpdated"><details><summary>Website information last updated</summary><p id="lastUpdatedValue"></p></details></div>
+    </div></section>
+    <footer>THE IVORY VELVET | VARANASI, INDIA</footer></main>
+</section>
+
+<section id="roomsScreen" class="screen">
+    <header class="topbar">
+        <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+        <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav">
+            <button onclick="showScreen('customerScreen')">Home</button>
+            <button onclick="showScreen('galleryScreen')">Gallery</button>
+            <button onclick="showScreen('diningScreen')">Dining</button>
+            <button onclick="showScreen('experiencesScreen')">Experiences</button>
+            <button onclick="showScreen('offersScreen')">Offers</button>
+            <button onclick="showScreen('contactScreen')">Contact</button>
+            <button id="myBookingsRoomsNav" onclick="requireCustomer('myBookingsScreen',loadMyBookings)">My Bookings</button>
+            <button onclick="logout()">Logout</button>
+        </nav>
+    </header>
+    <main class="content">
+        <h2 class="section-title">Rooms & Suites</h2>
+        <div id="roomList" class="grid"></div>
+    </main>
+    <footer>THE IVORY VELVET</footer>
+</section>
+
+<section id="galleryScreen" class="screen public-page">
+    <header class="topbar"><div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div><button class="btn outline" onclick="showScreen('customerScreen')">HOME</button></header>
+    <main class="content"><p class="eyebrow">A GLIMPSE OF YOUR STAY</p><h2 class="section-title">The Gallery</h2><p class="page-intro">Discover the calm, detail and character of The Ivory Velvet.</p>
+      <div class="gallery-grid"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85" alt="Elegant guest room"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" alt="Hotel exterior"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=85" alt="Luxury suite"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85" alt="Fine dining"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85" alt="Poolside"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1000&q=85" alt="Relaxing bedroom"></div>
+    </main><footer>THE IVORY VELVET | VARANASI, INDIA</footer>
+</section>
+<section id="diningScreen" class="screen public-page">
+    <header class="topbar"><div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div><button class="btn outline" onclick="showScreen('customerScreen')">HOME</button></header>
+    <main class="content"><p class="eyebrow">TASTE THE MOMENT</p><h2 class="section-title">Dining & Culinary Experiences</h2><div class="feature-panel"><h3>Thoughtful food. Memorable moments.</h3><p>Enjoy a relaxed dining experience with a welcoming atmosphere. Ask our team about the menu, service hours and special arrangements during your stay.</p></div><div class="grid info-grid"><article class="info-card"><span>01</span><h3>Breakfast</h3><p>Start the day with a fresh and satisfying breakfast.</p></article><article class="info-card"><span>02</span><h3>All-day comfort</h3><p>Simple favourites and comforting meals for an easy stay.</p></article><article class="info-card"><span>03</span><h3>Special requests</h3><p>Contact the hotel team for group dining and dietary requests.</p></article></div></main><footer>THE IVORY VELVET</footer>
+</section>
+<section id="experiencesScreen" class="screen public-page">
+    <header class="topbar"><div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div><button class="btn outline" onclick="showScreen('customerScreen')">HOME</button></header>
+    <main class="content"><p class="eyebrow">MAKE YOUR VISIT YOURS</p><h2 class="section-title">Experiences</h2><div class="grid info-grid"><article class="info-card"><span>✦</span><h3>Varanasi Discovery</h3><p>Plan time to explore the city's heritage, riverside atmosphere and cultural landmarks.</p></article><article class="info-card"><span>◇</span><h3>Slow & Relaxed</h3><p>Enjoy a peaceful stay with time to unwind and recharge.</p></article><article class="info-card"><span>⌁</span><h3>Personal Assistance</h3><p>Speak with the hotel team for local guidance and stay arrangements.</p></article></div></main><footer>THE IVORY VELVET | VARANASI, INDIA</footer>
+</section>
+<section id="offersScreen" class="screen public-page">
+    <header class="topbar"><div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div><button class="btn outline" onclick="showScreen('customerScreen')">HOME</button></header>
+    <main class="content"><p class="eyebrow">A LITTLE MORE VALUE</p><h2 class="section-title">Offers & Special Stays</h2><div class="feature-panel"><h3>Plan a stay worth remembering.</h3><p>Contact the hotel directly for current offers, extended-stay enquiries, family requirements and special occasion arrangements. Offers and prices are confirmed by the hotel at the time of booking.</p><button class="btn" onclick="showScreen('contactScreen')">ENQUIRE WITH THE HOTEL</button></div></main><footer>THE IVORY VELVET</footer>
+</section>
+<section id="contactScreen" class="screen public-page">
+    <header class="topbar"><div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div><button class="btn outline" onclick="showScreen('customerScreen')">HOME</button></header>
+    <main class="content"><p class="eyebrow">WE ARE HERE TO HELP</p><h2 class="section-title">Contact the Hotel</h2><div class="grid info-grid"><article class="info-card"><span>⌖</span><h3>Visit</h3><p>Varanasi, Uttar Pradesh, India</p></article><article class="info-card"><span>✉</span><h3>Reservations</h3><p>For room availability and booking assistance, contact the hotel reception.</p></article><article class="info-card"><span>◷</span><h3>Guest Support</h3><p>Our team will help with stay details and special requests.</p></article></div><p class="notice">Hotel phone number, email address and exact location can be added once the owner confirms the official details.</p></main><footer>THE IVORY VELVET | VARANASI, INDIA</footer>
+</section>
+
+<section id="bookingScreen" class="screen">
+    <header class="topbar">
+        <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+        <button class="btn" onclick="showScreen('roomsScreen')">BACK TO ROOMS</button>
+    </header>
+    <div class="form-card">
+        <h2>Reserve Your Stay</h2>
+        <form id="bookingForm">
+            <label>Selected Room</label>
+            <input id="selectedRoom" readonly>
+
+            <div class="vv-native-date-values" aria-hidden="true">
+                <input type="date" id="checkIn" required tabindex="-1">
+                <input type="date" id="checkOut" required tabindex="-1">
+            </div>
+            
+            <div class="vv-calendar-shell" id="vvCalendarShell">
+                <div class="vv-calendar-top">
+                    <div>
+                        <span class="vv-calendar-kicker">YOUR STAY, YOUR WAY</span>
+                        <h3>Choose your <em>dates.</em></h3>
+                    </div>
+                    <div class="vv-calendar-step" id="vvCalendarStep">01 <span>—</span> ARRIVAL</div>
+                </div>
+                <div class="vv-calendar-controls">
+                    <button type="button" class="vv-month-btn" id="vvPrevMonth" aria-label="Previous month">←</button>
+                    <div class="vv-month-label" id="vvMonthLabel" aria-live="polite"></div>
+                    <button type="button" class="vv-month-btn" id="vvNextMonth" aria-label="Next month">→</button>
+                </div>
+                <div class="vv-weekdays"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+                <div class="vv-days" id="vvDays"></div>
+                <div class="vv-calendar-bottom">
+                    <div class="vv-date-summary"><span>ARRIVAL</span><strong id="vvArrivalText">Select a date</strong></div>
+                    <div class="vv-date-summary"><span>DEPARTURE</span><strong id="vvDepartureText">Select a date</strong></div>
+                    <button type="button" class="vv-clear" id="vvClearDates">Reset dates ↺</button>
+                </div>
+                <p class="vv-calendar-hint" id="vvCalendarHint">Pick your arrival date. Then choose your departure date.</p>
+            </div>
+
+            <div class="form-row">
+                <div>
+                    <label>Check-in Time</label>
+                    <select id="checkInTime" required>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="02:00 PM" selected>02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                        <option value="06:00 PM">06:00 PM</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Check-out Time</label>
+                    <select id="checkOutTime" required>
+                        <option value="06:00 AM">06:00 AM</option>
+                        <option value="07:00 AM">07:00 AM</option>
+                        <option value="08:00 AM">08:00 AM</option>
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM" selected>11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <label>Number of Guests</label>
+            <select id="guests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+            </select>
+
+            <label>Payment Method</label>
+            <select id="paymentMethod">
+                <option value="Pay at Hotel">Pay at Hotel</option>
+                <option value="Simulated Online Payment">Simulated Online Payment</option>
+            </select>
+
+            <div class="booking-preview" id="pricePreview">
+                <h3>Your booking summary</h3>
+                <p>Select check-in and check-out dates to see your room details and full price, including estimated GST.</p>
+            </div>
+
+            <button class="btn full">CONFIRM BOOKING</button>
+        </form>
+    </div>
+</section>
+
+<section id="confirmationScreen" class="screen">
+    <div class="success-card">
+        <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+        <br>
+        <h1>Booking Confirmed!</h1>
+        <p>Your reservation has been recorded successfully.</p>
+        <div id="confirmationDetails" class="booking-details"></div>
+        <button class="btn full" onclick="showScreen('customerScreen')">
+            RETURN TO DASHBOARD
+        </button>
+        <button class="btn full green" onclick="showScreen('roomsScreen')">
+            EXPLORE MORE ROOMS
+        </button>
+    </div>
+</section>
+
+<section id="myBookingsScreen" class="screen">
+    <header class="topbar">
+        <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+        <button class="btn" onclick="showScreen('customerScreen')">RETURN TO DASHBOARD</button>
+    </header>
+    <main class="content">
+        <h2 class="section-title">My Bookings</h2>
+        <div id="myBookingList"></div>
+    </main>
+</section>
+
+<section id="accountScreen" class="screen">
+    <header class="topbar">
+        <div class="brand" role="link" tabindex="0" onclick="showScreen('customerScreen')" onkeydown="if(event.key==='Enter')showScreen('customerScreen')">THE IVORY VELVET</div>
+        <button class="btn" onclick="showScreen('customerScreen')">RETURN TO DASHBOARD</button>
+    </header>
+    <div class="form-card">
+        <h2>My Account</h2>
+        <p id="accountDetails"></p>
+    </div>
+</section>
+
+<section id="adminScreen" class="screen">
+    <header class="topbar">
+        <div class="brand">IVORY VELVET | ADMIN</div>
+        <button class="btn outline" onclick="logout()">LOGOUT</button>
+    </header>
+    <main class="content">
+        <div id="adminContent"></div>
+    </main>
+</section>
+<script>
+const defaultRooms = [
+    {
+        id:1,
+        name:"Deluxe Room",
+        price:2500,
+        description:"A comfortable room for a relaxing stay.",
+        image:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+        id:2,
+        name:"Premium Room",
+        price:3500,
+        description:"Extra comfort with elegant interiors.",
+        image:"https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+        id:3,
+        name:"Luxury Suite",
+        price:5000,
+        description:"A spacious suite for a special experience.",
+        image:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+        id:4,
+        name:"Royal Suite",
+        price:7500,
+        description:"Our premium suite with refined luxury.",
+        image:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80"
+    }
+];
+
+let users = JSON.parse(localStorage.getItem("ivUsers")) || [];
+let bookings = JSON.parse(localStorage.getItem("ivBookings")) || [];
+let rooms = JSON.parse(localStorage.getItem("ivRooms")) || defaultRooms;
+
+let currentUser = null;
+let selectedRoomId = null;
+let isGuest = false;
+
+const admin = {
+    name:"Administrator",
+    email:"admin@ivoryvelvet.com",
+    password:"Admin123",
+    role:"admin"
+};
+
+const GST_RATE = 0.05;
+
+function saveData() {
+    localStorage.setItem("ivUsers",JSON.stringify(users));
+    localStorage.setItem("ivBookings",JSON.stringify(bookings));
+    localStorage.setItem("ivRooms",JSON.stringify(rooms));
+}
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo(0,0);
+}
+
+function logout() {
+    currentUser = null; isGuest = false;
+    showScreen("loginScreen");
+}
+
+function enterGuestMode() {
+    currentUser=null; isGuest=true;
+    document.getElementById("customerName").textContent="Guest";
+    loadRooms(); showScreen("customerScreen");
+}
+
+function requireCustomer(screenId, callback) {
+    if(!currentUser || currentUser.role!=="customer") {
+        showToast("Please login or create an account to view your bookings.");
+        showScreen("loginScreen"); return;
+    }
+    if(callback) callback();
+    showScreen(screenId);
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
+}
+
+function formatINR(amount) {
+    return "₹"+Number(amount).toLocaleString("en-IN",{maximumFractionDigits:2});
+}
+
+// ADMIN LOGIN — separate from customer login
+ document.getElementById("adminLoginForm").addEventListener("submit",function(e) {
+    e.preventDefault();
+    const email=document.getElementById("adminLoginEmail").value.trim().toLowerCase();
+    const password=document.getElementById("adminLoginPassword").value;
+    if(email===admin.email && password===admin.password) {
+        currentUser=admin; isGuest=false; loadAdmin(); this.reset(); showScreen("adminScreen");
+    } else { showToast("Invalid administrator ID or password."); }
+});
+
+// REGISTER
+
+document.getElementById("registerForm").addEventListener("submit",function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const phone = document.getElementById("regPhone").value.trim();
+    const password = document.getElementById("regPassword").value;
+
+    if(email===admin.email) {
+        showToast("This email cannot be registered as a customer.");
+        return;
+    }
+
+    if(users.some(u=>u.email===email)) {
+        showToast("This email is already registered.");
+        return;
+    }
+
+    users.push({
+        id:Date.now(),
+        name,
+        email,
+        phone,
+        password,
+        role:"customer"
+    });
+
+    saveData();
+    showToast("Account created successfully. Please login.");
+    this.reset();
+    showToast("Account created successfully. Please log in.");
+    showScreen("loginScreen");
+});
+
+// LOGIN
+
+document.getElementById("loginForm").addEventListener("submit",function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    if(email===admin.email && password===admin.password) {
+        currentUser = admin;
+        loadAdmin();
+        this.reset();
+        showScreen("adminScreen");
+        return;
+    }
+
+    const user = users.find(u=>u.email===email && u.password===password);
+
+    if(!user) {
+        showToast("Invalid email or password.");
+        return;
+    }
+
+    currentUser = user;
+    document.getElementById("customerName").textContent = user.name;
+    this.reset();
+    showScreen("customerScreen");
+});
+
+// SECURE PASSWORD RECOVERY PLACEHOLDER
+
+document.getElementById("otpRequestForm").addEventListener("submit",function(e) {
+    e.preventDefault();
+
+    document.getElementById("otpDemoMessage").style.display = "block";
+    document.getElementById("otpDemoMessage").textContent =
+        "Secure password recovery is not enabled in this HTML-only demo. The Java backend must email a one-time code to the registered address before a password can be changed.";
+
+    document.getElementById("otpVerifyForm").style.display = "none";
+});
+
+// ROOM DISPLAY
+
+function roomHTML(room) {
+    return `
+        <div class="room">
+            <img src="${escapeHTML(room.image || defaultRooms[0].image)}" alt="${escapeHTML(room.name)}">
+            <div class="room-info">
+                <h3>${escapeHTML(room.name)}</h3>
+                <p>${escapeHTML(room.description)}</p>
+                <div class="price">${formatINR(room.price)} / night</div>
+                <button class="btn full" onclick="startBooking(${room.id})">BOOK THIS ROOM</button>
+            </div>
+        </div>
+    `;
+}
+
+function loadRooms() {
+    const html = rooms.map(roomHTML).join("");
+    document.getElementById("roomList").innerHTML = html;
+    document.getElementById("homeRoomList").innerHTML = html;
+}
+
+function startBooking(id) {
+    if(!currentUser || currentUser.role!=="customer") {
+        showToast("You can explore rooms as a guest. Please login or create an account to book a room.");
+        showScreen("loginScreen"); return;
+    }
+    selectedRoomId = id;
+
+    const room = rooms.find(r=>r.id===id);
+
+    if(!room) return;
+
+    document.getElementById("selectedRoom").value = room.name;
+    document.getElementById("checkIn").value = "";
+    document.getElementById("checkOut").value = "";
+    document.getElementById("checkInTime").value = "02:00 PM";
+    document.getElementById("checkOutTime").value = "11:00 AM";
+
+    const today = new Date();
+    const localDate = new Date(today.getTime()-today.getTimezoneOffset()*60000)
+        .toISOString().split("T")[0];
+
+    document.getElementById("checkIn").min = localDate;
+    document.getElementById("checkOut").min = localDate;
+
+    updatePrice();
+    showScreen("bookingScreen");
+}
+
+// BOOKING PRICE CALCULATION
+
+function calculateNights() {
+    const start = document.getElementById("checkIn").value;
+    const end = document.getElementById("checkOut").value;
+
+    if(!start || !end) return 0;
+
+    return Math.round(
+        (new Date(end+"T00:00:00")-new Date(start+"T00:00:00"))/86400000
+    );
+}
+
+function updatePrice() {
+    const checkIn = document.getElementById("checkIn").value;
+    const checkOut = document.getElementById("checkOut").value;
+
+    document.getElementById("checkOut").min = checkIn || "";
+
+    const nights = calculateNights();
+    const room = rooms.find(r=>r.id===selectedRoomId);
+    const preview = document.getElementById("pricePreview");
+
+    if(!room) {
+        preview.innerHTML="<h3>Your booking summary</h3><p>Please choose a room first.</p>";
+        return;
+    }
+
+    if(!checkIn || !checkOut) {
+        preview.innerHTML=`
+            <h3>Your booking summary</h3>
+            <div class="preview-line">
+                <span>Room</span><strong>${escapeHTML(room.name)}</strong>
+            </div>
+            <div class="preview-line">
+                <span>Rate per night</span><strong>${formatINR(room.price)}</strong>
+            </div>
+            <p style="margin-top:12px">
+                Choose both dates to calculate your complete amount, including estimated GST.
+            </p>
+        `;
+        return;
+    }
+
+    if(nights<=0) {
+        preview.innerHTML=`
+            <h3>Your booking summary</h3>
+            <p>Please select a check-out date after your check-in date.</p>
+        `;
+        return;
+    }
+
+    const guests = document.getElementById("guests").value;
+    const subtotal = nights*Number(room.price);
+    const tax = Math.round(subtotal*GST_RATE*100)/100;
+    const total = subtotal+tax;
+
+    preview.innerHTML=`
+        <h3>Review your stay</h3>
+
+        <div class="preview-line">
+            <span>Room selected</span>
+            <strong>${escapeHTML(room.name)}</strong>
+        </div>
+
+        <div class="preview-line">
+            <span>Check-in</span>
+            <strong>${escapeHTML(checkIn)} at ${escapeHTML(document.getElementById("checkInTime").value)}</strong>
+        </div>
+
+        <div class="preview-line">
+            <span>Check-out</span>
+            <strong>${escapeHTML(checkOut)} at ${escapeHTML(document.getElementById("checkOutTime").value)}</strong>
+        </div>
+
+        <div class="preview-line">
+            <span>Duration</span>
+            <strong>${nights} night(s)</strong>
+        </div>
+
+        <div class="preview-line">
+            <span>Guests</span>
+            <strong>${guests}</strong>
+        </div>
+
+        <div class="preview-line">
+            <span>Room rate</span>
+            <strong>${formatINR(room.price)} / night</strong>
+        </div>
+
+        <div class="preview-line">
+            <span>Room charges (${nights} × ${formatINR(room.price)})</span>
+            <strong>${formatINR(subtotal)}</strong>
+        </div>
+
+        <div class="preview-line">
+            <span>Estimated GST (5%)</span>
+            <strong>${formatINR(tax)}</strong>
+        </div>
+
+        <div class="preview-total">
+            <span>Estimated total</span>
+            <strong>${formatINR(total)}</strong>
+        </div>
+
+        <p style="font-size:12px;margin-top:12px;color:#777">
+            Tax is shown as an estimate for this demo. The final applicable tax should be confirmed by the hotel.
+        </p>
+    `;
+}
+
+document.getElementById("checkIn").addEventListener("change",updatePrice);
+document.getElementById("checkOut").addEventListener("change",updatePrice);
+document.getElementById("checkInTime").addEventListener("change",updatePrice);
+document.getElementById("checkOutTime").addEventListener("change",updatePrice);
+document.getElementById("guests").addEventListener("change",updatePrice);
+
+// CONFIRM BOOKING
+
+document.getElementById("bookingForm").addEventListener("submit",function(e) {
+    e.preventDefault();
+
+    if(!currentUser || currentUser.role!=="customer") {
+        showToast("Please login as a customer.");
+        return;
+    }
+
+    const room = rooms.find(r=>r.id===selectedRoomId);
+    const checkIn = document.getElementById("checkIn").value;
+    const checkOut = document.getElementById("checkOut").value;
+    const checkInTime = document.getElementById("checkInTime").value;
+    const checkOutTime = document.getElementById("checkOutTime").value;
+    const nights = calculateNights();
+
+    if(!room || nights<=0) {
+        showToast("Please select valid booking dates.");
+        return;
+    }
+
+    const method = document.getElementById("paymentMethod").value;
+    const subtotal = nights*Number(room.price);
+    const tax = Math.round(subtotal*GST_RATE*100)/100;
+    const total = subtotal+tax;
+
+    const booking = {
+        id:"IV"+Date.now(),
+        userId:currentUser.id,
+        customer:currentUser.name,
+        email:currentUser.email,
+        room:room.name,
+        checkIn,
+        checkOut,
+        checkInTime,
+        checkOutTime,
+        guests:document.getElementById("guests").value,
+        nights,
+        subtotal,
+        tax,
+        total,
+        paymentMethod:method,
+        paymentStatus:method==="Simulated Online Payment"?"Simulated Paid":"Pay at Hotel",
+        status:"Confirmed"
+    };
+
+    bookings.push(booking);
+    saveData();
+
+    document.getElementById("confirmationDetails").innerHTML=`
+        <strong>Booking ID:</strong> ${escapeHTML(booking.id)}<br>
+        <strong>Room:</strong> ${escapeHTML(booking.room)}<br>
+        <strong>Check-in:</strong> ${escapeHTML(booking.checkIn)} at ${escapeHTML(booking.checkInTime)}<br>
+        <strong>Check-out:</strong> ${escapeHTML(booking.checkOut)} at ${escapeHTML(booking.checkOutTime)}<br>
+        <strong>Guests:</strong> ${escapeHTML(booking.guests)}<br>
+        <strong>Nights:</strong> ${booking.nights}<br>
+        <strong>Room charges:</strong> ${formatINR(booking.subtotal)}<br>
+        <strong>Estimated GST (5%):</strong> ${formatINR(booking.tax)}<br>
+        <strong>Total including tax:</strong> ${formatINR(booking.total)}<br>
+        <strong>Payment:</strong> ${escapeHTML(booking.paymentStatus)}
+    `;
+
+    this.reset();
+    showToast("Reservation saved in this browser demo.");
+    showScreen("confirmationScreen");
+});
+
+// CUSTOMER BOOKINGS
+
+function loadMyBookings() {
+    const list = document.getElementById("myBookingList");
+    const mine = bookings.filter(b=>b.userId===currentUser.id);
+
+    if(!mine.length) {
+        list.innerHTML="<div class='panel'>You have no bookings yet.</div>";
+        return;
+    }
+
+    list.innerHTML=`
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Booking ID</th><th>Room</th><th>Check-in</th>
+                <th>Check-out</th><th>Total</th><th>Payment</th><th>Status</th>
+            </tr>
+            ${mine.map(b=>`
+                <tr>
+                    <td>${escapeHTML(b.id)}</td>
+                    <td>${escapeHTML(b.room)}</td>
+                    <td>${escapeHTML(b.checkIn)}${b.checkInTime ? " at "+escapeHTML(b.checkInTime) : ""}</td>
+                    <td>${escapeHTML(b.checkOut)}${b.checkOutTime ? " at "+escapeHTML(b.checkOutTime) : ""}</td>
+                    <td>${formatINR(b.total)}</td>
+                    <td>${escapeHTML(b.paymentStatus)}</td>
+                    <td>${escapeHTML(b.status)}</td>
+                </tr>
+            `).join("")}
+        </table>
+        </div>
+    `;
+}
+
+// ACCOUNT
+
+function loadAccount() {
+    document.getElementById("accountDetails").innerHTML=`
+        <strong>Name:</strong> ${escapeHTML(currentUser.name)}<br><br>
+        <strong>Email:</strong> ${escapeHTML(currentUser.email)}<br><br>
+        <strong>Phone:</strong> ${escapeHTML(currentUser.phone || "Not available")}
+    `;
+}
+
+// ADMIN
+
+function loadAdmin() {
+    showAdminTab("overview");
+}
+
+function showAdminTab(tab) {
+    const content = document.getElementById("adminContent");
+
+    if(tab==="overview") {
+        const revenue = bookings.reduce((sum,b)=>
+            sum+(b.paymentStatus==="Simulated Paid"?Number(b.total):0),0);
+
+        content.innerHTML=`
+            <h2 class="section-title">Admin Overview</h2>
+            <div class="grid">
+                <div class="stat">Total Bookings<strong>${bookings.length}</strong></div>
+                <div class="stat">Customers<strong>${users.length}</strong></div>
+                <div class="stat">Room Types<strong>${rooms.length}</strong></div>
+                <div class="stat">Recorded Online Payments<strong>${formatINR(revenue)}</strong></div>
+            </div>
+            <h2 class="section-title">Management Centre</h2>
+            <div class="grid admin-actions">
+                <button class="admin-tile" onclick="showAdminTab('bookings')"><span>▤</span><strong>Manage Bookings</strong><small>View and update guest reservations</small></button>
+                <button class="admin-tile" onclick="showAdminTab('customers')"><span>♙</span><strong>Manage Customers</strong><small>View registered guest details</small></button>
+                <button class="admin-tile" onclick="showAdminTab('rooms')"><span>▣</span><strong>Manage Rooms</strong><small>Add or remove room types</small></button>
+                <button class="admin-tile" onclick="showAdminTab('payments')"><span>₹</span><strong>Payment Records</strong><small>Review payment status and amounts</small></button>
+            </div>
+        `;
+    }
+
+    if(tab==="bookings") {
+        content.innerHTML=`
+            <button class="btn outline" onclick="showAdminTab('overview')">← DASHBOARD OVERVIEW</button><h2 class="section-title">Booking Management</h2>
+            <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>ID</th><th>Customer</th><th>Room</th>
+                    <th>Dates</th><th>Total</th><th>Status</th><th>Action</th>
+                </tr>
+                ${bookings.map((b,i)=>`
+                    <tr>
+                        <td>${escapeHTML(b.id)}</td>
+                        <td>${escapeHTML(b.customer)}</td>
+                        <td>${escapeHTML(b.room)}</td>
+                        <td>${escapeHTML(b.checkIn)} to ${escapeHTML(b.checkOut)}</td>
+                        <td>${formatINR(b.total)}</td>
+                        <td>${escapeHTML(b.status)}</td>
+                        <td><button class="btn danger" onclick="cancelBooking(${i})">Cancel</button></td>
+                    </tr>
+                `).join("")}
+            </table>
+            </div>
+        `;
+    }
+
+    if(tab==="customers") {
+        content.innerHTML=`
+            <button class="btn outline" onclick="showAdminTab('overview')">← DASHBOARD OVERVIEW</button><h2 class="section-title">Customer Management</h2>
+            <div class="table-wrap">
+            <table>
+                <tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+                ${users.map(u=>`
+                    <tr>
+                        <td>${escapeHTML(u.name)}</td>
+                        <td>${escapeHTML(u.email)}</td>
+                        <td>${escapeHTML(u.phone)}</td>
+                    </tr>
+                `).join("")}
+            </table>
+            </div>
+        `;
+    }
+
+    if(tab==="rooms") {
+        content.innerHTML=`
+            <button class="btn outline" onclick="showAdminTab('overview')">← DASHBOARD OVERVIEW</button><h2 class="section-title">Room Management</h2>
+
+            <div class="form-card">
+                <h3>Add Room Type</h3>
+                <form id="addRoomForm">
+                    <label>Room Name</label>
+                    <input id="newRoomName" required>
+
+                    <label>Price Per Night</label>
+                    <input id="newRoomPrice" type="number" min="1" required>
+
+                    <label>Description</label>
+                    <input id="newRoomDescription" required>
+
+                    <button class="btn full">ADD ROOM</button>
+                </form>
+            </div>
+
+            <div class="grid">
+                ${rooms.map(r=>`
+                    <div class="room">
+                        <div class="room-info">
+                            <h3>${escapeHTML(r.name)}</h3>
+                            <p>${escapeHTML(r.description)}</p>
+                            <div class="price">${formatINR(r.price)}</div>
+                            <button class="btn danger full" onclick="deleteRoom(${r.id})">DELETE ROOM</button>
+                        </div>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+
+        document.getElementById("addRoomForm").addEventListener("submit",function(e) {
+            e.preventDefault();
+
+            rooms.push({
+                id:Date.now(),
+                name:document.getElementById("newRoomName").value.trim(),
+                price:Number(document.getElementById("newRoomPrice").value),
+                description:document.getElementById("newRoomDescription").value.trim(),
+                image:defaultRooms[0].image
+            });
+
+            saveData();
+            loadRooms();
+            showAdminTab("rooms");
+        });
+    }
+
+    if(tab==="payments") {
+        content.innerHTML=`
+            <button class="btn outline" onclick="showAdminTab('overview')">← DASHBOARD OVERVIEW</button><h2 class="section-title">Payment Tracking</h2>
+            <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Booking ID</th><th>Customer</th><th>Amount</th>
+                    <th>Method</th><th>Status</th>
+                </tr>
+                ${bookings.map(b=>`
+                    <tr>
+                        <td>${escapeHTML(b.id)}</td>
+                        <td>${escapeHTML(b.customer)}</td>
+                        <td>${formatINR(b.total)}</td>
+                        <td>${escapeHTML(b.paymentMethod)}</td>
+                        <td>${escapeHTML(b.paymentStatus)}</td>
+                    </tr>
+                `).join("")}
+            </table>
+            </div>
+        `;
+    }
+}
+
+function cancelBooking(index) {
+    if(!confirm("Cancel this booking?")) return;
+
+    bookings[index].status="Cancelled";
+    saveData();
+    showAdminTab("bookings");
+}
+
+function deleteRoom(id) {
+    if(!confirm("Delete this room type?")) return;
+
+    rooms=rooms.filter(r=>r.id!==id);
+    saveData();
+    loadRooms();
+    showAdminTab("rooms");
+}
+
+// INITIAL SETUP
+
+loadRooms();
+
+// GLOBAL WEBSITE ENHANCEMENTS — client-side features for this standalone demo.
+function showToast(message,type="success"){
+ const region=document.getElementById("toastRegion"); if(!region)return;
+ const item=document.createElement("div"); item.className="toast "+type; item.textContent=message;
+ region.appendChild(item); setTimeout(()=>item.remove(),3600);
+}
+function showConfirm(message,onConfirm){
+ const modal=document.getElementById("confirmModal");
+ document.getElementById("confirmText").textContent=message;
+ modal.style.display="grid";
+ const close=()=>{modal.style.display="none";document.getElementById("confirmProceed").onclick=null;};
+ document.getElementById("confirmCancel").onclick=close;
+ document.getElementById("confirmProceed").onclick=()=>{close();onConfirm();};
+}
+(function initEnhancements(){
+ const theme=document.getElementById("themeToggle");
+ if(localStorage.getItem("ivTheme")==="dark")document.body.classList.add("dark-mode");
+ theme.textContent=document.body.classList.contains("dark-mode")?"☀":"☾";
+ theme.addEventListener("click",()=>{document.body.classList.toggle("dark-mode");const dark=document.body.classList.contains("dark-mode");localStorage.setItem("ivTheme",dark?"dark":"light");theme.textContent=dark?"☀":"☾";});
+ document.getElementById("topButton").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+ document.getElementById("printButton").addEventListener("click",()=>window.print());
+ window.addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById("scrollProgress").style.width=(max>0?scrollY/max*100:0)+"%";});
+ document.querySelectorAll(".mobile-menu-toggle").forEach(btn=>btn.addEventListener("click",()=>{const nav=btn.nextElementSibling;const open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",String(open));btn.textContent=open?"×":"☰";}));
+ document.querySelectorAll(".screen").forEach(screen=>{screen.querySelectorAll(".topbar .brand").forEach(brand=>{brand.setAttribute("aria-label","Go to home");});});
+ document.querySelectorAll('input[type="password"]').forEach(input=>{
+   const wrap=document.createElement("div");wrap.className="password-wrap";input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+   const toggle=document.createElement("button");toggle.type="button";toggle.className="password-toggle";toggle.textContent="Show";toggle.setAttribute("aria-label","Show password");
+   toggle.addEventListener("click",()=>{const visible=input.type==="password";input.type=visible?"text":"password";toggle.textContent=visible?"Hide":"Show";toggle.setAttribute("aria-label",visible?"Hide password":"Show password");});wrap.appendChild(toggle);
+ });
+ const banner=document.getElementById("cookieBanner");
+ if(!localStorage.getItem("ivCookieChoice"))banner.style.display="block";
+ document.getElementById("acceptCookies").onclick=()=>{localStorage.setItem("ivCookieChoice","accepted");banner.style.display="none";showToast("Cookie preference saved.");};
+ document.getElementById("essentialCookies").onclick=()=>{localStorage.setItem("ivCookieChoice","essential");banner.style.display="none";showToast("Essential-only preference saved.");};
+ const searchPanel=document.getElementById("searchPanel"),searchInput=document.getElementById("siteSearchInput");
+ document.getElementById("searchToggle").onclick=()=>{searchPanel.style.display="grid";searchInput.focus();};
+ document.getElementById("closeSearch").onclick=()=>searchPanel.style.display="none";
+ searchPanel.addEventListener("click",e=>{if(e.target===searchPanel)searchPanel.style.display="none";});
+ const pages=[["Home","customerScreen"],["Rooms","roomsScreen"],["Gallery","galleryScreen"],["Dining","diningScreen"],["Experiences","experiencesScreen"],["Offers","offersScreen"],["Contact","contactScreen"],["My Bookings","myBookingsScreen"],["Account","accountScreen"]];
+ function runSearch(){const q=searchInput.value.trim().toLowerCase(),out=document.getElementById("searchResults");out.innerHTML="";
+  if(!q){out.textContent="Type to search pages.";return;}
+  const matches=pages.filter(x=>x[0].toLowerCase().includes(q));
+  if(!matches.length){out.textContent="No matching pages found.";return;}
+  matches.forEach(x=>{const b=document.createElement("button");b.textContent=x[0];b.onclick=()=>{showScreen(x[1]);searchPanel.style.display="none";};out.appendChild(b);});
+ }
+ searchInput.addEventListener("input",runSearch);
+ const params=new URLSearchParams(location.search),utm={};["utm_source","utm_medium","utm_campaign","utm_term","utm_content"].forEach(k=>{if(params.has(k))utm[k]=params.get(k);});
+ if(Object.keys(utm).length){localStorage.setItem("ivLastUtm",JSON.stringify({...utm,capturedAt:new Date().toISOString()}));}
+ document.querySelectorAll("form").forEach(form=>form.addEventListener("invalid",()=>showToast("Please check the highlighted fields.","error"),true));
+ const last=document.getElementById("lastUpdatedValue");if(last)last.textContent=new Date(document.lastModified).toLocaleString();
+ document.querySelectorAll("footer").forEach(f=>{f.innerHTML=f.innerHTML.replace(/©\\s*\\d{4}/g,"© "+new Date().getFullYear());if(!f.textContent.includes("©"))f.innerHTML+=" · © "+new Date().getFullYear();});
+ // Make mailto/tel links work automatically when official details are later inserted.
+ document.querySelectorAll(".screen").forEach(sc=>sc.setAttribute("aria-live","polite"));
+})();
+
+</script>
+
+<script>
+/* Animated date-range calendar: the native date inputs remain the source of truth for the booking logic. */
+(function(){
+  const shell=document.getElementById('vvCalendarShell');
+  if(!shell)return;
+  const checkIn=document.getElementById('checkIn'), checkOut=document.getElementById('checkOut');
+  const daysEl=document.getElementById('vvDays'), label=document.getElementById('vvMonthLabel');
+  const step=document.getElementById('vvCalendarStep'), hint=document.getElementById('vvCalendarHint');
+  const inText=document.getElementById('vvArrivalText'), outText=document.getElementById('vvDepartureText');
+  const prev=document.getElementById('vvPrevMonth'), next=document.getElementById('vvNextMonth');
+  let cursor=new Date();cursor.setDate(1);
+  const today=new Date();today.setHours(0,0,0,0);
+  const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const parse=s=>s?new Date(s+'T00:00:00'):null;
+  const pretty=s=>s?parse(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}):'Select a date';
+  const same=(a,b)=>a&&b&&fmt(a)===fmt(b);
+  function render(){
+    label.textContent=cursor.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+    daysEl.innerHTML='';
+    const first=new Date(cursor.getFullYear(),cursor.getMonth(),1);
+    const offset=(first.getDay()+6)%7;
+    const count=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate();
+    for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.className='vv-day is-empty';blank.setAttribute('aria-hidden','true');daysEl.appendChild(blank);}
+    const a=parse(checkIn.value),b=parse(checkOut.value);
+    for(let n=1;n<=count;n++){
+      const date=new Date(cursor.getFullYear(),cursor.getMonth(),n);date.setHours(0,0,0,0);
+      const key=fmt(date),btn=document.createElement('button');btn.type='button';btn.className='vv-day';btn.textContent=n;btn.style.setProperty('--day-index',n);
+      btn.setAttribute('aria-label',date.toLocaleDateString(undefined,{dateStyle:'full'}));
+      if(same(date,today))btn.classList.add('is-today');
+      if(date<today){btn.disabled=true;btn.classList.add('is-disabled');}
+      if(same(date,a)||same(date,b))btn.classList.add('is-selected');
+      if(a&&b&&date>a&&date<b)btn.classList.add('is-in-range');
+      btn.addEventListener('click',()=>selectDate(date));
+      daysEl.appendChild(btn);
+    }
+    inText.textContent=pretty(checkIn.value);outText.textContent=pretty(checkOut.value);
+    const complete=!!(checkIn.value&&checkOut.value);
+    shell.classList.toggle('is-complete',complete);
+    if(!checkIn.value){step.innerHTML='01 <span>—</span> ARRIVAL';hint.textContent='Pick your arrival date. Then choose your departure date.';}
+    else if(!checkOut.value){step.innerHTML='02 <span>—</span> DEPARTURE';hint.textContent='Arrival set. Now choose a later date to complete your stay.';}
+    else{step.innerHTML='✓ <span>—</span> DATES SET';hint.textContent='Your dates are selected. Your stay total updates below.';}
+  }
+  function selectDate(date){
+    const key=fmt(date);
+    if(!checkIn.value||checkOut.value||parse(key)<=parse(checkIn.value)){
+      checkIn.value=key;checkOut.value='';
+      shell.classList.remove('is-complete');
+    }else{
+      checkOut.value=key;shell.classList.add('is-checkout');
+      setTimeout(()=>shell.classList.remove('is-checkout'),600);
+    }
+    checkIn.dispatchEvent(new Event('change',{bubbles:true}));
+    checkOut.dispatchEvent(new Event('change',{bubbles:true}));
+    render();
+  }
+  function shiftMonth(amount){
+    cursor=new Date(cursor.getFullYear(),cursor.getMonth()+amount,1);
+    shell.classList.remove('is-changing');void shell.offsetWidth;shell.classList.add('is-changing');
+    render();setTimeout(()=>shell.classList.remove('is-changing'),450);
+  }
+  prev.addEventListener('click',()=>shiftMonth(-1));next.addEventListener('click',()=>shiftMonth(1));
+  document.getElementById('vvClearDates').addEventListener('click',()=>{checkIn.value='';checkOut.value='';checkIn.dispatchEvent(new Event('change',{bubbles:true}));checkOut.dispatchEvent(new Event('change',{bubbles:true}));render();});
+  checkIn.addEventListener('change',render);checkOut.addEventListener('change',render);
+  render();
+})();
+</script>
+
+
+<script>
+(function(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const targets=document.querySelectorAll('.room,.info-card,.feature-panel,.gallery-grid img,.panel,.form-card');
+ targets.forEach((el,i)=>{el.classList.add('vv-reveal');el.style.setProperty('--vv-reveal-delay',(i%5)*70+'ms')});
+ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('vv-visible');io.unobserve(entry.target)}}),{threshold:.12});
+ targets.forEach(el=>io.observe(el));
+})();
+</script>
+<style>
+.vv-reveal{opacity:0;transform:translateY(26px) scale(.985);filter:blur(4px);transition:opacity .8s var(--vv-ease),transform .8s var(--vv-ease),filter .8s var(--vv-ease);transition-delay:var(--vv-reveal-delay,0ms)}
+.vv-reveal.vv-visible{opacity:1;transform:none;filter:none}
+</style>
+
+
+<style>
+/* Ivory Velvet interaction suite */
+:root{scroll-behavior:smooth}
+#vvProgress{position:fixed;z-index:9998;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#f2b2ce,#91e7c9,#fffaf2);box-shadow:0 0 16px #91e7c9;pointer-events:none}
+#vvUtilityDock{position:fixed;right:20px;bottom:20px;z-index:9997;display:grid;gap:9px}
+.vv-fab{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#063c32;color:#f5f0e7;border:1px solid #91e7c9;box-shadow:0 8px 24px #022c2533;font-size:19px;transition:transform .25s,background .25s}
+.vv-fab:hover{transform:translateY(-4px) rotate(5deg);background:#0b5a4a}
+#vvBackTop{opacity:0;transform:translateY(10px);pointer-events:none}
+#vvBackTop.vv-show{opacity:1;transform:none;pointer-events:auto}
+#vvCookie{position:fixed;z-index:9996;left:20px;bottom:20px;width:min(420px,calc(100vw - 40px));padding:20px;border:1px solid #91e7c9;background:#022c25;color:#fffaf2;border-radius:18px;box-shadow:0 20px 60px #022c2555;display:none}
+#vvCookie p{font-size:13px;line-height:1.55;margin:8px 0 12px;color:#e9e5dc}
+#vvCookie button{padding:9px 13px;border-radius:10px;background:#f2b2ce;color:#063c32;font-weight:700;margin-right:6px}
+#vvToast{position:fixed;z-index:10000;top:22px;left:50%;transform:translate(-50%,-18px);opacity:0;pointer-events:none;background:#022c25;color:#fffaf2;border:1px solid #91e7c9;border-radius:999px;padding:12px 20px;box-shadow:0 12px 35px #022c2544;transition:.3s}
+#vvToast.vv-on{opacity:1;transform:translate(-50%,0)}
+#vvQuickPanel{position:fixed;z-index:9999;inset:0;background:#022c2588;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+#vvQuickPanel.vv-open{display:flex}
+.vv-panel-card{width:min(560px,100%);max-height:85vh;overflow:auto;background:#f5f0e7;color:#183c32;border-radius:24px;padding:28px;box-shadow:0 30px 90px #0005;animation:vvPop .35s cubic-bezier(.2,.8,.2,1)}
+.vv-panel-card h2{font-size:28px;margin-bottom:12px}
+.vv-panel-card p{line-height:1.65;margin:10px 0}
+.vv-panel-card details{padding:13px 0;border-bottom:1px solid #d9d0c5}
+.vv-panel-card summary{cursor:pointer;font-weight:700}
+.vv-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.vv-close{width:36px;height:36px;border-radius:50%;background:#063c32;color:white;font-size:20px}
+.vv-shortcuts{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:14px}
+.vv-shortcuts kbd{background:#fffaf2;border:1px solid #d8cec2;border-radius:6px;padding:3px 8px}
+body.vv-night{--ivory:#111a17;--white:#1b2923;--text:#e7eee9;--muted:#b2c0b8;background:var(--ivory);color:var(--text)}
+body.vv-night .content,body.vv-night .panel,body.vv-night .room,body.vv-night .info-card{color:var(--text)}
+body.vv-night .panel,body.vv-night .room,body.vv-night .info-card{background:#1b2923;border-color:#365247}
+body.vv-night input,body.vv-night select{background:#24352d;color:#f5f0e7;border-color:#456454}
+@keyframes vvPop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:600px){#vvUtilityDock{right:12px;bottom:12px}.vv-fab{width:44px;height:44px}#vvCookie{left:12px;bottom:12px;width:calc(100vw - 24px)}.vv-panel-card{padding:22px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<div id="vvProgress" aria-hidden="true"></div>
+<div id="vvToast" role="status" aria-live="polite"></div>
+<div id="vvCookie" role="dialog" aria-label="Cookie preferences">
+ <strong>One small thing before you settle in 🍃</strong>
+ <p>This demo site uses essential browser storage for preferences. No analytics cookies are set by this interaction layer.</p>
+ <button id="vvCookieAccept">Sounds good</button><button id="vvCookieDismiss" style="background:transparent;color:#fffaf2;border:1px solid #91e7c9">Not now</button>
+</div>
+<div id="vvQuickPanel" role="dialog" aria-modal="true" aria-labelledby="vvPanelTitle">
+ <div class="vv-panel-card">
+  <div class="vv-panel-head"><h2 id="vvPanelTitle">A few helpful answers</h2><button class="vv-close" id="vvPanelClose" aria-label="Close">×</button></div>
+  <div id="vvPanelBody">
+   <details open><summary>How do I choose my stay dates?</summary><p>Use the animated calendar to select arrival first, then departure. Your booking summary updates from the selected dates.</p></details>
+   <details><summary>Can I change my dates?</summary><p>Yes. Select a new arrival date to restart the date range, or use the clear-dates control in the calendar.</p></details>
+   <details><summary>When is my booking confirmed?</summary><p>Review the stay details and total shown on the booking screen, then follow the booking action provided by the hotel site.</p></details>
+   <details><summary>Can I use this on mobile?</summary><p>Yes. The layout and quick tools adapt to smaller screens. Reduced-motion settings are respected.</p></details>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const progress=$('vvProgress'),back=$('vvBackTop'),toast=$('vvToast'),panel=$('vvQuickPanel');
+ let toastTimer;
+ function showToast(message){toast.textContent=message;toast.classList.add('vv-on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('vv-on'),2600)}
+ window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';back.classList.toggle('vv-show',scrollY>450)},{passive:true});
+ back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ $('vvThemeToggle').addEventListener('click',()=>{document.body.classList.toggle('vv-night');const on=document.body.classList.contains('vv-night');$('vvThemeToggle').textContent=on?'☀':'☾';try{localStorage.setItem('vvNight',on?'1':'0')}catch(e){}showToast(on?'Night mode enabled':'Day mode enabled')});
+ try{if(localStorage.getItem('vvNight')==='1'){document.body.classList.add('vv-night');$('vvThemeToggle').textContent='☀'}}catch(e){}
+ $('vvFaqOpen').addEventListener('click',()=>panel.classList.add('vv-open'));
+ $('vvPanelClose').addEventListener('click',()=>panel.classList.remove('vv-open'));
+ panel.addEventListener('click',e=>{if(e.target===panel)panel.classList.remove('vv-open')});
+ $('vvShare').addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:document.title,text:'Discover The Ivory Velvet',url:location.href})}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);showToast('Page link copied')}else{showToast('Copy the page address from your browser')}}catch(e){}});
+ const cookie=$('vvCookie');
+ try{if(!localStorage.getItem('vvCookieChoice'))cookie.style.display='block'}catch(e){cookie.style.display='block'}
+ function closeCookie(choice){cookie.style.display='none';try{localStorage.setItem('vvCookieChoice',choice)}catch(e){}}
+ $('vvCookieAccept').addEventListener('click',()=>closeCookie('accepted'));$('vvCookieDismiss').addEventListener('click',()=>closeCookie('dismissed'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.classList.remove('vv-open');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();panel.classList.add('vv-open')}});
+ // Enhance existing buttons with a small tactile ripple.
+ document.querySelectorAll('.btn').forEach(btn=>btn.addEventListener('click',e=>{const r=document.createElement('span');const b=btn.getBoundingClientRect();r.style.cssText='position:absolute;border-radius:50%;pointer-events:none;width:12px;height:12px;background:#fff9;transform:scale(0);animation:vvRipple .55s ease-out forwards;left:'+(e.clientX-b.left-6)+'px;top:'+(e.clientY-b.top-6)+'px';btn.appendChild(r);setTimeout(()=>r.remove(),600)}));
+ const st=document.createElement('style');st.textContent='@keyframes vvRipple{to{transform:scale(22);opacity:0}}';document.head.appendChild(st);
+})();
+</script>
+
+</body>
+</html>
